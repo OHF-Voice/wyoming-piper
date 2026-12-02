@@ -117,7 +117,8 @@ omnivoice-deps = [
 # OpenVINO OmniVoice backend: the standard deps plus the OpenVINO EP plugin.
 omnivoice-openvino-deps = [
     "wyoming-piper[omnivoice-deps]",
-    "onnxruntime-ep-openvino",
+    "onnxruntime>=1.28,<1.33",
+    "onnxruntime-ep-openvino>=1.8.1",
 ]
 # Self-contained, and ~600 MB heavier, since resolving the omnivoice package
 # pulls its full dependency set. Prefer omnivoice-deps plus --no-deps omnivoice.

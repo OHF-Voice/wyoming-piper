@@ -3,7 +3,9 @@ FROM openvino/ubuntu24_runtime:latest
 # Switch from the base image's default user (openvino) to root
 USER root
 
-ARG ONNXRUNTIME_EP_OPENVINO_VERSION="1.7.0"
+# Pin onnxruntime and openvino ep to a compatible pair
+ARG ONNXRUNTIME_EP_OPENVINO_VERSION="1.8.1"
+ARG ONNXRUNTIME_VERSION="1.32.0"
 ARG EXTRAS="zeroconf,zh,web,omnivoice-openvino-deps"
 
 # Disable HF symlinks due to https://github.com/microsoft/onnxruntime/issues/27353
@@ -29,6 +31,7 @@ RUN \
     && .venv/bin/pip3 install --no-cache-dir \
         -e ".[${EXTRAS}]" \
     && .venv/bin/pip3 install --no-cache-dir \
+        "onnxruntime==${ONNXRUNTIME_VERSION}" \
         "onnxruntime-ep-openvino==${ONNXRUNTIME_EP_OPENVINO_VERSION}" \
     && .venv/bin/pip3 install --no-cache-dir --no-deps omnivoice \
     && .venv/bin/python3 -c \
