@@ -10,7 +10,7 @@ import wave
 from pathlib import Path
 from typing import Any, Callable, Dict, Optional, Tuple
 
-from piper import PiperVoice, SynthesisConfig
+from piper_tts import PiperVoice, SynthesisConfig
 from sentence_stream import SentenceBoundaryDetector
 from wyoming.audio import AudioChunk, AudioStart, AudioStop
 from wyoming.error import Error

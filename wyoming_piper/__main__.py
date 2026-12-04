@@ -31,8 +31,8 @@ _LOGGER = logging.getLogger(__name__)
 # record a phoneme type -- that lives in each voice's own config, which is only
 # on disk once the voice has been downloaded. Chinese is deliberately absent:
 # its voices are a mix of "pinyin" (needs g2pW) and "espeak" (does not), so the
-# language alone cannot say whether the extra is required. Hebrew is absent
-# because its phonemizer ships inside piper.
+# language alone cannot say whether the extra is required. Hebrew and
+# Lithuanian are absent because their phonemizers ship inside piper-tts.
 _OPTIONAL_PHONEMIZER_LANGUAGES: Dict[str, "tuple[str, str]"] = {
     "ja": ("pyopenjtalk", "ja"),
     "th": ("tltk", "th"),
@@ -563,6 +563,14 @@ def _add_custom_voice(
             attribution=Attribution(name="", url=""),
             installed=True,
             languages=[lang_code],
+            speakers=(
+                [
+                    TtsVoiceSpeaker(name=speaker_name)
+                    for speaker_name in custom_config["speaker_id_map"]
+                ]
+                if custom_config.get("speaker_id_map")
+                else None
+            ),
         )
     )
 
