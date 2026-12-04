@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.5.5
+
+- Bump the `piper-tts` floor to 1.9.0. The bundled `lt_LT-ingute-medium` and
+  `lt_LT-reginute1-medium` voices use the `lithuanian` phoneme type, which
+  piper-tts 1.8.0 does not know, so they failed to load
+- Import from `piper_tts` instead of `piper`, which piper-tts 1.9.0 renamed and
+  will remove in 2.0
+- Update `voices.json`: 7 new voices (`af_ZA-google-medium`,
+  `ar_JO-clartts-medium`, `gu_IN-google-medium`, `kn_IN-google-medium`,
+  `si_LK-google-medium`, `ta_IN-google-medium` and `uk_UA-lada-medium`) and
+  updated files for 68 voices
+
 ## 2.5.4
 
 - Update `voices.json`: add `fa_IR-magnoliasis-medium` and update the files of
