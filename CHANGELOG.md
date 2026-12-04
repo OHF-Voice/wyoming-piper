@@ -11,6 +11,10 @@
   `ar_JO-clartts-medium`, `gu_IN-google-medium`, `kn_IN-google-medium`,
   `si_LK-google-medium`, `ta_IN-google-medium` and `uk_UA-lada-medium`) and
   updated files for 68 voices
+- Advertise the speakers of multi-speaker custom voices. Catalog voices listed
+  the names from their `speaker_id_map`, but custom voices (uploaded in the web
+  UI or found in a data directory) listed none, so clients could not offer
+  their speakers even though a request naming one already worked
 
 ## 2.5.4
 
