@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.5.6
+
+- Bump the `piper-tts` floor to 1.9.1, which fixes a memory leak in the
+  espeak-ng phonemizer. Every synthesized clause kept about 160 bytes alive,
+  so a long-running server grew without bound. 1.9.1 also keeps words apart
+  after a `…`, which was spoken as if the words on either side were one
+- Update `voices.json`: add `uz_UZ-cv30fd02-medium` and update the files of
+  9 re-released voices
+
 ## 2.5.5
 
 - Bump the `piper-tts` floor to 1.9.0. The bundled `lt_LT-ingute-medium` and
