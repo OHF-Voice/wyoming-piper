@@ -368,10 +368,20 @@ def _setup_piper(
             aliases_info[voice_alias] = {"_is_alias": True, **voice_info}
 
     voices_info.update(aliases_info)
+    catalog = voices_info.copy()
+
+    def info_factory() -> Info:
+        # Rebuild dataset aliases from the current files, not the last scan.
+        # Existing handlers hold a reference to voices_info, so update it in place.
+        current = catalog.copy()
+        info = _piper_info(args, current)
+        voices_info.clear()
+        voices_info.update(current)
+        return info
 
     # Build once now so a broken --voice is reported at startup, and so any
     # "dataset" alias the default voice needs is registered before it resolves.
-    _piper_info(args, voices_info)
+    info_factory()
 
     # Ensure default voice is downloaded
     voice_info = voices_info.get(args.voice, {})
@@ -392,7 +402,7 @@ def _setup_piper(
 
     ensure_voice_exists(voice_name, args.data_dir, args.download_dir, voices_info)
 
-    return partial(_piper_info, args, voices_info), voices_info
+    return info_factory, voices_info
 
 
 def _piper_info(args: argparse.Namespace, voices_info: Dict[str, Any]) -> Info:
