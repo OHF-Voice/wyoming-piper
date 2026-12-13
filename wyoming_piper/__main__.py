@@ -110,6 +110,12 @@ async def main() -> None:
         "lets a backup include the irreplaceable half only. Searched before "
         "every --data-dir unless listed as one",
     )
+    parser.add_argument(
+        "--lexicon-dir",
+        help="Directory of pronunciation lexicons, one <espeak voice>.txt per "
+        "language (e.g. de.txt, en-us.txt), applied before phonemization. "
+        "Editable in the web UI",
+    )
     #
     parser.add_argument(
         "--speaker", type=str, help="Name or id of speaker for default voice"
