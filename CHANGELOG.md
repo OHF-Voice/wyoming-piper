@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.5.7
+
+- Bump the `piper-tts` floor to 1.9.2. With `--cuda`, the GPU memory used
+  for a long sentence is given back afterwards instead of staying allocated
+  until the server stops, and Arabic voices no longer fail on a single
+  sentence over 12000 characters
+- Keep a renamed custom voice reachable by its dataset name. After a voice's
+  files were renamed in the web UI, the voice list showed the new name but the
+  dataset name still pointed at the old files, so requests that used it failed
+  with "voice not found" (#83)
+- Update `voices.json`: add `ml_IN-google-medium` and `te_IN-google-medium`
+  and update the files of 6 re-released voices
+
 ## 2.5.6
 
 - Bump the `piper-tts` floor to 1.9.1, which fixes a memory leak in the
