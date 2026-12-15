@@ -4,7 +4,6 @@ import argparse
 import asyncio
 import contextlib
 import logging
-import math
 import tempfile
 import wave
 from pathlib import Path
@@ -331,17 +330,10 @@ class PiperEventHandler(AsyncEventHandler):
                         ).event(),
                     )
 
-                # Audio
-                audio_bytes = wav_file.readframes(wav_file.getnframes())
-                bytes_per_sample = width * channels
-                bytes_per_chunk = bytes_per_sample * self.cli_args.samples_per_chunk
-                num_chunks = int(math.ceil(len(audio_bytes) / bytes_per_chunk))
-
-                # Split into chunks
-                for i in range(num_chunks):
-                    offset = i * bytes_per_chunk
-                    chunk = audio_bytes[offset : offset + bytes_per_chunk]
-
+                # Read the WAV in chunks instead of buffering the entire sentence.
+                frames_per_chunk = self.cli_args.samples_per_chunk
+                for _ in range(0, wav_file.getnframes(), frames_per_chunk):
+                    chunk = wav_file.readframes(frames_per_chunk)
                     await self.write_event(
                         AudioChunk(
                             audio=chunk,
