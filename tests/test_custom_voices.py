@@ -165,6 +165,28 @@ def test_voice_added_while_running_is_advertised(data_dir: Path) -> None:
     assert "added-later" in {v.name for v in info_factory().tts[0].voices}
 
 
+def test_dataset_alias_follows_voice_renamed_while_running(data_dir: Path) -> None:
+    """A saved dataset name still resolves after the voice files are renamed."""
+    args = argparse.Namespace(
+        backend="piper",
+        voice="jarvis-medium",
+        data_dir=[str(data_dir)],
+        download_dir=str(data_dir),
+        update_voices=False,
+        no_streaming=False,
+    )
+    info_factory, voices_info = _setup_piper(args)
+    assert _resolve(voices_info, args.voice) == _MISMATCHED
+
+    for suffix in (".onnx", ".onnx.json"):
+        (data_dir / f"{_MISMATCHED}{suffix}").rename(data_dir / f"renamed{suffix}")
+
+    names = {v.name for v in info_factory().tts[0].voices}
+    assert "renamed" in names
+    assert _MISMATCHED not in names
+    assert _resolve(voices_info, args.voice) == "renamed"
+
+
 def test_custom_voice_speakers_advertised(data_dir: Path) -> None:
     """A multi-speaker custom voice lists its speakers, like catalog voices."""
     (data_dir / "en_US-multi-medium.onnx").touch()
