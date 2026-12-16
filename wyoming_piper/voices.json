@@ -7113,36 +7113,6 @@
             "no-talesyntese-medium"
         ]
     },
-    "pl_PL-bass-high": {
-        "key": "pl_PL-bass-high",
-        "name": "bass",
-        "language": {
-            "code": "pl_PL",
-            "family": "pl",
-            "region": "PL",
-            "name_native": "Polski",
-            "name_english": "Polish",
-            "country_english": "Poland"
-        },
-        "quality": "high",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "pl/pl_PL/bass/high/pl_PL-bass-high.onnx": {
-                "size_bytes": 114204024,
-                "md5_digest": "427c7c0975ee21cea29db0f58f827883"
-            },
-            "pl/pl_PL/bass/high/pl_PL-bass-high.onnx.json": {
-                "size_bytes": 4954,
-                "md5_digest": "0a121543c2a697ddb48a74bbdd0fbbe9"
-            },
-            "pl/pl_PL/bass/high/MODEL_CARD": {
-                "size_bytes": 289,
-                "md5_digest": "53b729f8209e4fc98d55c299055d79b5"
-            }
-        },
-        "aliases": []
-    },
     "pl_PL-darkman-medium": {
         "key": "pl_PL-darkman-medium",
         "name": "darkman",
