@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, Optional, Tuple
 
 from piper_tts import PiperVoice, SynthesisConfig
+from piper_tts.config import PhonemeType
 from sentence_stream import SentenceBoundaryDetector
 from wyoming.audio import AudioChunk, AudioStart, AudioStop
 from wyoming.error import Error
@@ -26,6 +27,7 @@ from wyoming.tts import (
 )
 
 from .download import VoiceNotFoundError, ensure_voice_exists, find_voice
+from .lexicon import ESPEAK_LOCK, get_lexicons
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -422,7 +424,19 @@ class PiperEventHandler(AsyncEventHandler):
         if self.cli_args.noise_w_scale is not None:
             syn_config.noise_w_scale = self.cli_args.noise_w_scale
 
-        _VOICE.synthesize_wav(text, wav_writer, syn_config)
+        # getattr for callers predating --lexicon-dir. Lexicon phonemes are
+        # espeak-ng IPA, so they only fit voices phonemized by espeak-ng.
+        lexicon_dir = getattr(self.cli_args, "lexicon_dir", None)
+        if lexicon_dir and (_VOICE.config.phoneme_type == PhonemeType.ESPEAK):
+            lexicon_text = get_lexicons(lexicon_dir).apply(
+                text, _VOICE.config.espeak_voice
+            )
+            if lexicon_text != text:
+                _LOGGER.debug("lexicon: '%s'", lexicon_text)
+                text = lexicon_text
+
+        with ESPEAK_LOCK:
+            _VOICE.synthesize_wav(text, wav_writer, syn_config)
 
     def _synthesize_omnivoice(
         self,

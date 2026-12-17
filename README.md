@@ -148,12 +148,15 @@ script/run --voice en_US-lessac-medium \
     --web-server --web-server-port 5000
 ```
 
-Then visit http://localhost:5000. The page has two sections:
+Then visit http://localhost:5000. The page has three sections:
 
 - **Piper** — upload and delete custom voices (a `<voice>.onnx` model plus its
   `<voice>.onnx.json` config). Uploads are saved to `--upload-dir`, which
   defaults to `--download-dir`. Some metadata (dataset, language, quality,
   sample rate) is read from each config file.
+- **Pronunciation** — edit the lexicons in `--lexicon-dir` (see
+  [Pronunciation lexicons](#pronunciation-lexicons)) and look up the phonemes
+  espeak-ng produces for a word.
 - **OmniVoice** — upload cloned voices (a reference WAV plus its required
   transcript) into `--omnivoice-ref-dir/<language>/<voice_name>/`, and delete a
   cloned voice's whole directory.
@@ -204,6 +207,41 @@ The check uses the peer address of the connection, never `X-Forwarded-For` or a
 similar header, since a client sets those itself. It runs outside every other
 layer, so a rejected peer never reaches routing or an upload. Without the
 option, any address that can connect is served, as before.
+
+## Pronunciation lexicons
+
+espeak-ng, which turns text into phonemes for most voices, gets some words
+wrong: loanwords, names, the stress of a compound. `[[ raw phonemes ]]` in the
+text fixes a single request. A lexicon fixes a word for good, for every voice
+of a language:
+
+``` sh
+script/run --voice de_DE-thorsten-medium \
+    --uri 'tcp://0.0.0.0:10200' --data-dir /data --download-dir /data \
+    --lexicon-dir /data/lexicons
+```
+
+Each `--lexicon-dir/<language>.txt` is named after an espeak-ng voice, as found
+under `espeak.voice` in a voice's config: `de.txt` applies to every `de` voice,
+`en.txt` to `en-us` and `en-gb` voices alike, and `en-us.txt` to `en-us` voices
+only (before `en.txt`, when both exist). One entry per line:
+
+```
+# comment
+Kastanien = kastˈaːnɪʲən
+HA > Home Assistant
+```
+
+- `word = phonemes` says the word as `[[ phonemes ]]`, in espeak-ng IPA. The
+  web UI shows what espeak-ng makes of a word, which is usually close: fix the
+  stress mark or the one wrong sound.
+- `word > text` says other text instead, which is then phonemized as usual.
+
+Words match whole and regardless of case, and an entry may span several words.
+The longest entry wins, the text an entry puts in is not matched again, and text
+already inside `[[ ]]` is left alone. Lexicons apply only to voices phonemized by
+espeak-ng. Files are read again when they change, so an edit applies from the
+next sentence on, without a restart.
 
 ## Docker Image
 
