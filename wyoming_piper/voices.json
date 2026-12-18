@@ -414,16 +414,16 @@
         },
         "files": {
             "cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx": {
-                "size_bytes": 77061326,
-                "md5_digest": "81827b7d290b9c478be3b22e07ee028e"
+                "size_bytes": 76764081,
+                "md5_digest": "9d64c472f4605c81a625d089530d0aa8"
             },
             "cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx.json": {
-                "size_bytes": 5145,
-                "md5_digest": "410fcba3c88586d4085be2efd8e57505"
+                "size_bytes": 6504,
+                "md5_digest": "f10ffc70e190d9843e975b6f2358b859"
             },
             "cy/cy_GB/bu_tts/medium/MODEL_CARD": {
-                "size_bytes": 295,
-                "md5_digest": "9d542d9dd85ce1925837a99200332bb5"
+                "size_bytes": 472,
+                "md5_digest": "5d17422742ae2e0cf130d367e0934923"
             }
         },
         "aliases": []
@@ -4230,16 +4230,16 @@
         "speaker_id_map": {},
         "files": {
             "en/en_US/reza_ibrahim/medium/en_US-reza_ibrahim-medium.onnx": {
-                "size_bytes": 63511038,
-                "md5_digest": "b9d4059c794df8336060fb7f36264a43"
+                "size_bytes": 63221984,
+                "md5_digest": "bb9dacf42149c71e52d3ca840c8bacb8"
             },
             "en/en_US/reza_ibrahim/medium/en_US-reza_ibrahim-medium.onnx.json": {
-                "size_bytes": 4976,
-                "md5_digest": "94aa2ac1bcb4c64f3c4c561d5d5f5676"
+                "size_bytes": 6492,
+                "md5_digest": "5a1bf99060a2525581ab3ebca389d597"
             },
             "en/en_US/reza_ibrahim/medium/MODEL_CARD": {
-                "size_bytes": 635,
-                "md5_digest": "941fdcc93ba4b03298ac2218c7e350fc"
+                "size_bytes": 912,
+                "md5_digest": "d8e86e44bd6854a18323527abffc2962"
             }
         },
         "aliases": []
@@ -4461,70 +4461,6 @@
             }
         },
         "aliases": []
-    },
-    "es_ES-mls_10246-low": {
-        "key": "es_ES-mls_10246-low",
-        "name": "mls_10246",
-        "language": {
-            "code": "es_ES",
-            "family": "es",
-            "region": "ES",
-            "name_native": "Español",
-            "name_english": "Spanish",
-            "country_english": "Spain"
-        },
-        "quality": "low",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "es/es_ES/mls_10246/low/es_ES-mls_10246-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "ab8e93c9d2714fd4481fbca4e2a38891"
-            },
-            "es/es_ES/mls_10246/low/es_ES-mls_10246-low.onnx.json": {
-                "size_bytes": 4160,
-                "md5_digest": "8948a322c81cae2bc5fb1b9bbbc4961e"
-            },
-            "es/es_ES/mls_10246/low/MODEL_CARD": {
-                "size_bytes": 257,
-                "md5_digest": "a345cefedda92347f53ea9a84d1b3983"
-            }
-        },
-        "aliases": [
-            "es-mls_10246-low"
-        ]
-    },
-    "es_ES-mls_9972-low": {
-        "key": "es_ES-mls_9972-low",
-        "name": "mls_9972",
-        "language": {
-            "code": "es_ES",
-            "family": "es",
-            "region": "ES",
-            "name_native": "Español",
-            "name_english": "Spanish",
-            "country_english": "Spain"
-        },
-        "quality": "low",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "es/es_ES/mls_9972/low/es_ES-mls_9972-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "587f2fc38dc3f582e771c3748465e2a2"
-            },
-            "es/es_ES/mls_9972/low/es_ES-mls_9972-low.onnx.json": {
-                "size_bytes": 4159,
-                "md5_digest": "97195bce39639d77af82c9c9c2110620"
-            },
-            "es/es_ES/mls_9972/low/MODEL_CARD": {
-                "size_bytes": 256,
-                "md5_digest": "4ba8c18ce72a202a49312ee1914ca6b0"
-            }
-        },
-        "aliases": [
-            "es-mls_9972-low"
-        ]
     },
     "es_ES-sharvard-medium": {
         "key": "es_ES-sharvard-medium",
@@ -4910,16 +4846,16 @@
         "speaker_id_map": {},
         "files": {
             "fa/fa_IR/reza_ibrahim/medium/fa_IR-reza_ibrahim-medium.onnx": {
-                "size_bytes": 63511038,
-                "md5_digest": "b9d4059c794df8336060fb7f36264a43"
+                "size_bytes": 63221984,
+                "md5_digest": "bb9dacf42149c71e52d3ca840c8bacb8"
             },
             "fa/fa_IR/reza_ibrahim/medium/fa_IR-reza_ibrahim-medium.onnx.json": {
-                "size_bytes": 4967,
-                "md5_digest": "2b6d6de83d6ea01f161e992b6a1edc8e"
+                "size_bytes": 6481,
+                "md5_digest": "41e0b8901c6dc80444eb0b850e0d637b"
             },
             "fa/fa_IR/reza_ibrahim/medium/MODEL_CARD": {
-                "size_bytes": 635,
-                "md5_digest": "941fdcc93ba4b03298ac2218c7e350fc"
+                "size_bytes": 777,
+                "md5_digest": "5e1761d6caab36f3112549d1ce40a83a"
             }
         },
         "aliases": []
@@ -5173,38 +5109,6 @@
             }
         },
         "aliases": []
-    },
-    "fr_FR-mls_1840-low": {
-        "key": "fr_FR-mls_1840-low",
-        "name": "mls_1840",
-        "language": {
-            "code": "fr_FR",
-            "family": "fr",
-            "region": "FR",
-            "name_native": "Français",
-            "name_english": "French",
-            "country_english": "France"
-        },
-        "quality": "low",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "fr/fr_FR/mls_1840/low/fr_FR-mls_1840-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "1873b5d95cb0aad9909d32d1747ae72b"
-            },
-            "fr/fr_FR/mls_1840/low/fr_FR-mls_1840-low.onnx.json": {
-                "size_bytes": 4160,
-                "md5_digest": "eb0a76447f47f9114f832b1a0da9a8b3"
-            },
-            "fr/fr_FR/mls_1840/low/MODEL_CARD": {
-                "size_bytes": 257,
-                "md5_digest": "35d860ab0a8497966c73da525728e711"
-            }
-        },
-        "aliases": [
-            "fr-mls_1840-low"
-        ]
     },
     "fr_FR-siwis-low": {
         "key": "fr_FR-siwis-low",
@@ -5953,6 +5857,36 @@
         "aliases": [
             "ja_JA-hi_fi_captain-medium"
         ]
+    },
+    "ja_JP-kokoro-medium": {
+        "key": "ja_JP-kokoro-medium",
+        "name": "kokoro",
+        "language": {
+            "code": "ja_JP",
+            "family": "ja",
+            "region": "JP",
+            "name_native": "日本語",
+            "name_english": "Japanese",
+            "country_english": "Japan"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "ja/ja_JP/kokoro/medium/ja_JP-kokoro-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "3e387f5de071665a2184e689711b11c3"
+            },
+            "ja/ja_JP/kokoro/medium/ja_JP-kokoro-medium.onnx.json": {
+                "size_bytes": 5994,
+                "md5_digest": "9055bd2abc51d82a980d282731d189c1"
+            },
+            "ja/ja_JP/kokoro/medium/MODEL_CARD": {
+                "size_bytes": 528,
+                "md5_digest": "1ac24dd2e6880ee65500b5db85ad89fb"
+            }
+        },
+        "aliases": []
     },
     "ka_GE-natia-medium": {
         "key": "ka_GE-natia-medium",
@@ -6916,70 +6850,6 @@
         },
         "aliases": []
     },
-    "nl_NL-mls_5809-low": {
-        "key": "nl_NL-mls_5809-low",
-        "name": "mls_5809",
-        "language": {
-            "code": "nl_NL",
-            "family": "nl",
-            "region": "NL",
-            "name_native": "Nederlands",
-            "name_english": "Dutch",
-            "country_english": "Netherlands"
-        },
-        "quality": "low",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "nl/nl_NL/mls_5809/low/nl_NL-mls_5809-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "e69130a776b04c9962a1fefb4878d7d9"
-            },
-            "nl/nl_NL/mls_5809/low/nl_NL-mls_5809-low.onnx.json": {
-                "size_bytes": 4165,
-                "md5_digest": "b927009215c55c28654ddbc7b86674c2"
-            },
-            "nl/nl_NL/mls_5809/low/MODEL_CARD": {
-                "size_bytes": 261,
-                "md5_digest": "ac4b35e581cea8418909947a29a671bb"
-            }
-        },
-        "aliases": [
-            "nl-mls_5809-low"
-        ]
-    },
-    "nl_NL-mls_7432-low": {
-        "key": "nl_NL-mls_7432-low",
-        "name": "mls_7432",
-        "language": {
-            "code": "nl_NL",
-            "family": "nl",
-            "region": "NL",
-            "name_native": "Nederlands",
-            "name_english": "Dutch",
-            "country_english": "Netherlands"
-        },
-        "quality": "low",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "nl/nl_NL/mls_7432/low/nl_NL-mls_7432-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "044b69d583e191203997761434607273"
-            },
-            "nl/nl_NL/mls_7432/low/nl_NL-mls_7432-low.onnx.json": {
-                "size_bytes": 4165,
-                "md5_digest": "4d6ecdff8b7cd39e8f7137983140cf1c"
-            },
-            "nl/nl_NL/mls_7432/low/MODEL_CARD": {
-                "size_bytes": 260,
-                "md5_digest": "5d8ee8e955f077fc99cac61191d00892"
-            }
-        },
-        "aliases": [
-            "nl-mls_7432-low"
-        ]
-    },
     "nl_NL-pim-medium": {
         "key": "nl_NL-pim-medium",
         "name": "pim",
@@ -7202,38 +7072,6 @@
             }
         },
         "aliases": []
-    },
-    "pl_PL-mls_6892-low": {
-        "key": "pl_PL-mls_6892-low",
-        "name": "mls_6892",
-        "language": {
-            "code": "pl_PL",
-            "family": "pl",
-            "region": "PL",
-            "name_native": "Polski",
-            "name_english": "Polish",
-            "country_english": "Poland"
-        },
-        "quality": "low",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "pl/pl_PL/mls_6892/low/pl_PL-mls_6892-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "8590d8e979292ca35d20e6e123bfa612"
-            },
-            "pl/pl_PL/mls_6892/low/pl_PL-mls_6892-low.onnx.json": {
-                "size_bytes": 4157,
-                "md5_digest": "7da3504b7726d6a7143a9265d9295fa1"
-            },
-            "pl/pl_PL/mls_6892/low/MODEL_CARD": {
-                "size_bytes": 257,
-                "md5_digest": "74ebc618d120896113449ad2f957b7a4"
-            }
-        },
-        "aliases": [
-            "pl-mls_6892-low"
-        ]
     },
     "pt_BR-cadu-medium": {
         "key": "pt_BR-cadu-medium",
@@ -7508,6 +7346,36 @@
         "aliases": [
             "ru-irinia-medium"
         ]
+    },
+    "ru_RU-natasha-medium": {
+        "key": "ru_RU-natasha-medium",
+        "name": "natasha",
+        "language": {
+            "code": "ru_RU",
+            "family": "ru",
+            "region": "RU",
+            "name_native": "Русский",
+            "name_english": "Russian",
+            "country_english": "Russia"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "ru/ru_RU/natasha/medium/ru_RU-natasha-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "6df7d9f7b24daefa589c92bc83eea408"
+            },
+            "ru/ru_RU/natasha/medium/ru_RU-natasha-medium.onnx.json": {
+                "size_bytes": 6205,
+                "md5_digest": "c100bfbee636fc3bc4e96a8dbc58aaf4"
+            },
+            "ru/ru_RU/natasha/medium/MODEL_CARD": {
+                "size_bytes": 494,
+                "md5_digest": "845bf34654513bbcbfea8d3088182e6b"
+            }
+        },
+        "aliases": []
     },
     "ru_RU-ruslan-medium": {
         "key": "ru_RU-ruslan-medium",
