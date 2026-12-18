@@ -6,7 +6,7 @@ import wave
 from typing import List
 
 import pytest
-from wyoming.audio import AudioStart, AudioStop
+from wyoming.audio import AudioChunk, AudioStart, AudioStop
 from wyoming.event import Event
 from wyoming.tts import Synthesize, SynthesizeChunk, SynthesizeStart, SynthesizeStop
 
@@ -66,3 +66,27 @@ async def test_synthesize_after_stream_is_spoken(
 
     assert any(AudioStart.is_type(event.type) for event in events)
     assert events and AudioStop.is_type(events[-1].type)
+
+
+@pytest.mark.asyncio
+async def test_audio_is_read_in_chunks(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Read no more than one output chunk at a time, including the final short one."""
+    handler = _handler(monkeypatch)
+    handler.cli_args.samples_per_chunk = 16
+    readframes = wave.Wave_read.readframes
+    chunks: List[bytes] = []
+
+    def read_chunk(reader: wave.Wave_read, frames: int) -> bytes:
+        assert frames <= handler.cli_args.samples_per_chunk
+        return readframes(reader, frames)
+
+    async def write_event(event: Event) -> None:
+        if AudioChunk.is_type(event.type):
+            chunks.append(AudioChunk.from_event(event).audio)
+
+    monkeypatch.setattr(wave.Wave_read, "readframes", read_chunk)
+    monkeypatch.setattr(handler, "write_event", write_event)
+
+    await handler.handle_event(Synthesize(text="Test.").event())
+
+    assert chunks == [bytes(32), bytes(32), bytes(32), bytes(4)]
