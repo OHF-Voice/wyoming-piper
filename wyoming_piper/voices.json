@@ -414,16 +414,16 @@
         },
         "files": {
             "cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx": {
-                "size_bytes": 77061326,
-                "md5_digest": "81827b7d290b9c478be3b22e07ee028e"
+                "size_bytes": 76764081,
+                "md5_digest": "9d64c472f4605c81a625d089530d0aa8"
             },
             "cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx.json": {
-                "size_bytes": 5145,
-                "md5_digest": "410fcba3c88586d4085be2efd8e57505"
+                "size_bytes": 6504,
+                "md5_digest": "f10ffc70e190d9843e975b6f2358b859"
             },
             "cy/cy_GB/bu_tts/medium/MODEL_CARD": {
-                "size_bytes": 295,
-                "md5_digest": "9d542d9dd85ce1925837a99200332bb5"
+                "size_bytes": 472,
+                "md5_digest": "5d17422742ae2e0cf130d367e0934923"
             }
         },
         "aliases": []
@@ -4230,16 +4230,16 @@
         "speaker_id_map": {},
         "files": {
             "en/en_US/reza_ibrahim/medium/en_US-reza_ibrahim-medium.onnx": {
-                "size_bytes": 63511038,
-                "md5_digest": "b9d4059c794df8336060fb7f36264a43"
+                "size_bytes": 63221984,
+                "md5_digest": "bb9dacf42149c71e52d3ca840c8bacb8"
             },
             "en/en_US/reza_ibrahim/medium/en_US-reza_ibrahim-medium.onnx.json": {
-                "size_bytes": 4976,
-                "md5_digest": "94aa2ac1bcb4c64f3c4c561d5d5f5676"
+                "size_bytes": 6492,
+                "md5_digest": "5a1bf99060a2525581ab3ebca389d597"
             },
             "en/en_US/reza_ibrahim/medium/MODEL_CARD": {
-                "size_bytes": 635,
-                "md5_digest": "941fdcc93ba4b03298ac2218c7e350fc"
+                "size_bytes": 912,
+                "md5_digest": "d8e86e44bd6854a18323527abffc2962"
             }
         },
         "aliases": []
@@ -4846,16 +4846,16 @@
         "speaker_id_map": {},
         "files": {
             "fa/fa_IR/reza_ibrahim/medium/fa_IR-reza_ibrahim-medium.onnx": {
-                "size_bytes": 63511038,
-                "md5_digest": "b9d4059c794df8336060fb7f36264a43"
+                "size_bytes": 63221984,
+                "md5_digest": "bb9dacf42149c71e52d3ca840c8bacb8"
             },
             "fa/fa_IR/reza_ibrahim/medium/fa_IR-reza_ibrahim-medium.onnx.json": {
-                "size_bytes": 4967,
-                "md5_digest": "2b6d6de83d6ea01f161e992b6a1edc8e"
+                "size_bytes": 6481,
+                "md5_digest": "41e0b8901c6dc80444eb0b850e0d637b"
             },
             "fa/fa_IR/reza_ibrahim/medium/MODEL_CARD": {
-                "size_bytes": 635,
-                "md5_digest": "941fdcc93ba4b03298ac2218c7e350fc"
+                "size_bytes": 777,
+                "md5_digest": "5e1761d6caab36f3112549d1ce40a83a"
             }
         },
         "aliases": []
@@ -5857,6 +5857,36 @@
         "aliases": [
             "ja_JA-hi_fi_captain-medium"
         ]
+    },
+    "ja_JP-kokoro-medium": {
+        "key": "ja_JP-kokoro-medium",
+        "name": "kokoro",
+        "language": {
+            "code": "ja_JP",
+            "family": "ja",
+            "region": "JP",
+            "name_native": "日本語",
+            "name_english": "Japanese",
+            "country_english": "Japan"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "ja/ja_JP/kokoro/medium/ja_JP-kokoro-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "3e387f5de071665a2184e689711b11c3"
+            },
+            "ja/ja_JP/kokoro/medium/ja_JP-kokoro-medium.onnx.json": {
+                "size_bytes": 5994,
+                "md5_digest": "9055bd2abc51d82a980d282731d189c1"
+            },
+            "ja/ja_JP/kokoro/medium/MODEL_CARD": {
+                "size_bytes": 528,
+                "md5_digest": "1ac24dd2e6880ee65500b5db85ad89fb"
+            }
+        },
+        "aliases": []
     },
     "ka_GE-natia-medium": {
         "key": "ka_GE-natia-medium",
@@ -7316,6 +7346,36 @@
         "aliases": [
             "ru-irinia-medium"
         ]
+    },
+    "ru_RU-natasha-medium": {
+        "key": "ru_RU-natasha-medium",
+        "name": "natasha",
+        "language": {
+            "code": "ru_RU",
+            "family": "ru",
+            "region": "RU",
+            "name_native": "Русский",
+            "name_english": "Russian",
+            "country_english": "Russia"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "ru/ru_RU/natasha/medium/ru_RU-natasha-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "6df7d9f7b24daefa589c92bc83eea408"
+            },
+            "ru/ru_RU/natasha/medium/ru_RU-natasha-medium.onnx.json": {
+                "size_bytes": 6205,
+                "md5_digest": "c100bfbee636fc3bc4e96a8dbc58aaf4"
+            },
+            "ru/ru_RU/natasha/medium/MODEL_CARD": {
+                "size_bytes": 494,
+                "md5_digest": "845bf34654513bbcbfea8d3088182e6b"
+            }
+        },
+        "aliases": []
     },
     "ru_RU-ruslan-medium": {
         "key": "ru_RU-ruslan-medium",
