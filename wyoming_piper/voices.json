@@ -4462,70 +4462,6 @@
         },
         "aliases": []
     },
-    "es_ES-mls_10246-low": {
-        "key": "es_ES-mls_10246-low",
-        "name": "mls_10246",
-        "language": {
-            "code": "es_ES",
-            "family": "es",
-            "region": "ES",
-            "name_native": "Español",
-            "name_english": "Spanish",
-            "country_english": "Spain"
-        },
-        "quality": "low",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "es/es_ES/mls_10246/low/es_ES-mls_10246-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "ab8e93c9d2714fd4481fbca4e2a38891"
-            },
-            "es/es_ES/mls_10246/low/es_ES-mls_10246-low.onnx.json": {
-                "size_bytes": 4160,
-                "md5_digest": "8948a322c81cae2bc5fb1b9bbbc4961e"
-            },
-            "es/es_ES/mls_10246/low/MODEL_CARD": {
-                "size_bytes": 257,
-                "md5_digest": "a345cefedda92347f53ea9a84d1b3983"
-            }
-        },
-        "aliases": [
-            "es-mls_10246-low"
-        ]
-    },
-    "es_ES-mls_9972-low": {
-        "key": "es_ES-mls_9972-low",
-        "name": "mls_9972",
-        "language": {
-            "code": "es_ES",
-            "family": "es",
-            "region": "ES",
-            "name_native": "Español",
-            "name_english": "Spanish",
-            "country_english": "Spain"
-        },
-        "quality": "low",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "es/es_ES/mls_9972/low/es_ES-mls_9972-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "587f2fc38dc3f582e771c3748465e2a2"
-            },
-            "es/es_ES/mls_9972/low/es_ES-mls_9972-low.onnx.json": {
-                "size_bytes": 4159,
-                "md5_digest": "97195bce39639d77af82c9c9c2110620"
-            },
-            "es/es_ES/mls_9972/low/MODEL_CARD": {
-                "size_bytes": 256,
-                "md5_digest": "4ba8c18ce72a202a49312ee1914ca6b0"
-            }
-        },
-        "aliases": [
-            "es-mls_9972-low"
-        ]
-    },
     "es_ES-sharvard-medium": {
         "key": "es_ES-sharvard-medium",
         "name": "sharvard",
@@ -5173,38 +5109,6 @@
             }
         },
         "aliases": []
-    },
-    "fr_FR-mls_1840-low": {
-        "key": "fr_FR-mls_1840-low",
-        "name": "mls_1840",
-        "language": {
-            "code": "fr_FR",
-            "family": "fr",
-            "region": "FR",
-            "name_native": "Français",
-            "name_english": "French",
-            "country_english": "France"
-        },
-        "quality": "low",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "fr/fr_FR/mls_1840/low/fr_FR-mls_1840-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "1873b5d95cb0aad9909d32d1747ae72b"
-            },
-            "fr/fr_FR/mls_1840/low/fr_FR-mls_1840-low.onnx.json": {
-                "size_bytes": 4160,
-                "md5_digest": "eb0a76447f47f9114f832b1a0da9a8b3"
-            },
-            "fr/fr_FR/mls_1840/low/MODEL_CARD": {
-                "size_bytes": 257,
-                "md5_digest": "35d860ab0a8497966c73da525728e711"
-            }
-        },
-        "aliases": [
-            "fr-mls_1840-low"
-        ]
     },
     "fr_FR-siwis-low": {
         "key": "fr_FR-siwis-low",
@@ -6916,70 +6820,6 @@
         },
         "aliases": []
     },
-    "nl_NL-mls_5809-low": {
-        "key": "nl_NL-mls_5809-low",
-        "name": "mls_5809",
-        "language": {
-            "code": "nl_NL",
-            "family": "nl",
-            "region": "NL",
-            "name_native": "Nederlands",
-            "name_english": "Dutch",
-            "country_english": "Netherlands"
-        },
-        "quality": "low",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "nl/nl_NL/mls_5809/low/nl_NL-mls_5809-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "e69130a776b04c9962a1fefb4878d7d9"
-            },
-            "nl/nl_NL/mls_5809/low/nl_NL-mls_5809-low.onnx.json": {
-                "size_bytes": 4165,
-                "md5_digest": "b927009215c55c28654ddbc7b86674c2"
-            },
-            "nl/nl_NL/mls_5809/low/MODEL_CARD": {
-                "size_bytes": 261,
-                "md5_digest": "ac4b35e581cea8418909947a29a671bb"
-            }
-        },
-        "aliases": [
-            "nl-mls_5809-low"
-        ]
-    },
-    "nl_NL-mls_7432-low": {
-        "key": "nl_NL-mls_7432-low",
-        "name": "mls_7432",
-        "language": {
-            "code": "nl_NL",
-            "family": "nl",
-            "region": "NL",
-            "name_native": "Nederlands",
-            "name_english": "Dutch",
-            "country_english": "Netherlands"
-        },
-        "quality": "low",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "nl/nl_NL/mls_7432/low/nl_NL-mls_7432-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "044b69d583e191203997761434607273"
-            },
-            "nl/nl_NL/mls_7432/low/nl_NL-mls_7432-low.onnx.json": {
-                "size_bytes": 4165,
-                "md5_digest": "4d6ecdff8b7cd39e8f7137983140cf1c"
-            },
-            "nl/nl_NL/mls_7432/low/MODEL_CARD": {
-                "size_bytes": 260,
-                "md5_digest": "5d8ee8e955f077fc99cac61191d00892"
-            }
-        },
-        "aliases": [
-            "nl-mls_7432-low"
-        ]
-    },
     "nl_NL-pim-medium": {
         "key": "nl_NL-pim-medium",
         "name": "pim",
@@ -7202,38 +7042,6 @@
             }
         },
         "aliases": []
-    },
-    "pl_PL-mls_6892-low": {
-        "key": "pl_PL-mls_6892-low",
-        "name": "mls_6892",
-        "language": {
-            "code": "pl_PL",
-            "family": "pl",
-            "region": "PL",
-            "name_native": "Polski",
-            "name_english": "Polish",
-            "country_english": "Poland"
-        },
-        "quality": "low",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "pl/pl_PL/mls_6892/low/pl_PL-mls_6892-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "8590d8e979292ca35d20e6e123bfa612"
-            },
-            "pl/pl_PL/mls_6892/low/pl_PL-mls_6892-low.onnx.json": {
-                "size_bytes": 4157,
-                "md5_digest": "7da3504b7726d6a7143a9265d9295fa1"
-            },
-            "pl/pl_PL/mls_6892/low/MODEL_CARD": {
-                "size_bytes": 257,
-                "md5_digest": "74ebc618d120896113449ad2f957b7a4"
-            }
-        },
-        "aliases": [
-            "pl-mls_6892-low"
-        ]
     },
     "pt_BR-cadu-medium": {
         "key": "pt_BR-cadu-medium",
