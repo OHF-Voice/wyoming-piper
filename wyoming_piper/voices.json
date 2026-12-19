@@ -8229,36 +8229,6 @@
         },
         "aliases": []
     },
-    "uz_UZ-cv30fd02-medium": {
-        "key": "uz_UZ-cv30fd02-medium",
-        "name": "cv30fd02",
-        "language": {
-            "code": "uz_UZ",
-            "family": "uz",
-            "region": "UZ",
-            "name_native": "Oʻzbekcha",
-            "name_english": "Uzbek",
-            "country_english": "Uzbekistan"
-        },
-        "quality": "medium",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "uz/uz_UZ/cv30fd02/medium/uz_UZ-cv30fd02-medium.onnx": {
-                "size_bytes": 63221984,
-                "md5_digest": "ca6264067f439d6186d4476a8493d95f"
-            },
-            "uz/uz_UZ/cv30fd02/medium/uz_UZ-cv30fd02-medium.onnx.json": {
-                "size_bytes": 6190,
-                "md5_digest": "7cd1f4e13927eff4a6988b3fec4b8ce2"
-            },
-            "uz/uz_UZ/cv30fd02/medium/MODEL_CARD": {
-                "size_bytes": 970,
-                "md5_digest": "9633c10d2f9d59df2375cb0bd1bac9a2"
-            }
-        },
-        "aliases": []
-    },
     "vi_VN-25hours_single-low": {
         "key": "vi_VN-25hours_single-low",
         "name": "25hours_single",
