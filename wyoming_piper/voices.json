@@ -1154,16 +1154,16 @@
         "speaker_id_map": {},
         "files": {
             "el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx": {
-                "size_bytes": 62950044,
-                "md5_digest": "265f2f9be00aa5ce81abc1f022145e42"
+                "size_bytes": 63221984,
+                "md5_digest": "93e7c2de8a1e51cacdc0b10d40f7ff76"
             },
             "el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx.json": {
-                "size_bytes": 4973,
-                "md5_digest": "ba83ba13667e14e2f97fbc9d950f9583"
+                "size_bytes": 6119,
+                "md5_digest": "6e3a0c63ff91c4de5ccf9f162fdc0354"
             },
             "el/el_GR/rapunzelina/medium/MODEL_CARD": {
-                "size_bytes": 276,
-                "md5_digest": "8a9392d82c8a5631bad7d12fc4aa66a7"
+                "size_bytes": 490,
+                "md5_digest": "b3f3bd0c46b0cbb49e06b00b21b7926e"
             }
         },
         "aliases": []
@@ -1489,6 +1489,65 @@
         "aliases": [
             "en-gb-southern_english_female-low"
         ]
+    },
+    "en_GB-southern_english_female-medium": {
+        "key": "en_GB-southern_english_female-medium",
+        "name": "southern_english_female",
+        "language": {
+            "code": "en_GB",
+            "family": "en",
+            "region": "GB",
+            "name_native": "English",
+            "name_english": "English",
+            "country_english": "Great Britain"
+        },
+        "quality": "medium",
+        "num_speakers": 28,
+        "speaker_id_map": {
+            "sof_00295": 0,
+            "sof_00610": 1,
+            "sof_01208": 2,
+            "sof_01523": 3,
+            "sof_02121": 4,
+            "sof_02436": 5,
+            "sof_02484": 6,
+            "sof_03034": 7,
+            "sof_03349": 8,
+            "sof_03397": 9,
+            "sof_03853": 10,
+            "sof_04310": 11,
+            "sof_04415": 12,
+            "sof_04766": 13,
+            "sof_05223": 14,
+            "sof_05679": 15,
+            "sof_06136": 16,
+            "sof_06592": 17,
+            "sof_07049": 18,
+            "sof_07060": 19,
+            "sof_07505": 20,
+            "sof_07508": 21,
+            "sof_07973": 22,
+            "sof_08421": 23,
+            "sof_08784": 24,
+            "sof_08886": 25,
+            "sof_09334": 26,
+            "sof_09697": 27
+        },
+        "files": {
+            "en/en_GB/southern_english_female/medium/en_GB-southern_english_female-medium.onnx": {
+                "size_bytes": 76807091,
+                "md5_digest": "245e481e521edeba7aabdf446a3f870b"
+            },
+            "en/en_GB/southern_english_female/medium/en_GB-southern_english_female-medium.onnx.json": {
+                "size_bytes": 6862,
+                "md5_digest": "8b5b6f08eb56e8019464bdf3ee07cdee"
+            },
+            "en/en_GB/southern_english_female/medium/MODEL_CARD": {
+                "size_bytes": 558,
+                "md5_digest": "84fba4b92dfd0c721c0b74587593e320"
+            }
+        },
+        "aliases": []
     },
     "en_GB-vctk-medium": {
         "key": "en_GB-vctk-medium",
@@ -7103,8 +7162,8 @@
         },
         "aliases": []
     },
-    "pt_BR-edresson-low": {
-        "key": "pt_BR-edresson-low",
+    "pt_BR-edresson-medium": {
+        "key": "pt_BR-edresson-medium",
         "name": "edresson",
         "language": {
             "code": "pt_BR",
@@ -7114,26 +7173,24 @@
             "name_english": "Portuguese",
             "country_english": "Brazil"
         },
-        "quality": "low",
+        "quality": "medium",
         "num_speakers": 1,
         "speaker_id_map": {},
         "files": {
-            "pt/pt_BR/edresson/low/pt_BR-edresson-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "53e365c040dd07890fe1855b64c7cc58"
+            "pt/pt_BR/edresson/medium/pt_BR-edresson-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "8319de496f9688b6b2bae334a1cbe7d2"
             },
-            "pt/pt_BR/edresson/low/pt_BR-edresson-low.onnx.json": {
-                "size_bytes": 4168,
-                "md5_digest": "806966b457e27c01d9b8eed2bc76a185"
+            "pt/pt_BR/edresson/medium/pt_BR-edresson-medium.onnx.json": {
+                "size_bytes": 6349,
+                "md5_digest": "6756972c03e701ea125331a128511865"
             },
-            "pt/pt_BR/edresson/low/MODEL_CARD": {
-                "size_bytes": 283,
-                "md5_digest": "62cde47b9a3214109e601f90eeadea11"
+            "pt/pt_BR/edresson/medium/MODEL_CARD": {
+                "size_bytes": 484,
+                "md5_digest": "19da5410c470ff14d50f7f74d078dd86"
             }
         },
-        "aliases": [
-            "pt-br-edresson-low"
-        ]
+        "aliases": []
     },
     "pt_BR-faber-medium": {
         "key": "pt_BR-faber-medium",
@@ -8225,36 +8282,6 @@
             "ur/ur_PK/fasih/medium/MODEL_CARD": {
                 "size_bytes": 3739,
                 "md5_digest": "7b349e7a4b2730c7f644d051e5cbcf89"
-            }
-        },
-        "aliases": []
-    },
-    "uz_UZ-cv30fd02-medium": {
-        "key": "uz_UZ-cv30fd02-medium",
-        "name": "cv30fd02",
-        "language": {
-            "code": "uz_UZ",
-            "family": "uz",
-            "region": "UZ",
-            "name_native": "Oʻzbekcha",
-            "name_english": "Uzbek",
-            "country_english": "Uzbekistan"
-        },
-        "quality": "medium",
-        "num_speakers": 1,
-        "speaker_id_map": {},
-        "files": {
-            "uz/uz_UZ/cv30fd02/medium/uz_UZ-cv30fd02-medium.onnx": {
-                "size_bytes": 63221984,
-                "md5_digest": "ca6264067f439d6186d4476a8493d95f"
-            },
-            "uz/uz_UZ/cv30fd02/medium/uz_UZ-cv30fd02-medium.onnx.json": {
-                "size_bytes": 6190,
-                "md5_digest": "7cd1f4e13927eff4a6988b3fec4b8ce2"
-            },
-            "uz/uz_UZ/cv30fd02/medium/MODEL_CARD": {
-                "size_bytes": 970,
-                "md5_digest": "9633c10d2f9d59df2375cb0bd1bac9a2"
             }
         },
         "aliases": []
