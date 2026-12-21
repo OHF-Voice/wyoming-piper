@@ -159,6 +159,37 @@ def test_upload_dir_separate_from_download_dir(
     assert voice["dir"] == str(upload_dir)
 
 
+def test_upload_rejects_config_that_is_not_an_object(
+    client: Any, dirs: List[Path]
+) -> None:
+    """Valid JSON that is not an object is not a voice config."""
+    response = client.post(
+        "/api/piper/upload",
+        data={
+            "onnx": (io.BytesIO(b"x" * 1024), "not-object.onnx"),
+            "config": (io.BytesIO(b"[]"), "not-object.onnx.json"),
+        },
+        content_type="multipart/form-data",
+    )
+    assert response.status_code == 400
+    assert not (dirs[2] / "not-object.onnx").exists()
+    assert not (dirs[2] / "not-object.onnx.json").exists()
+
+
+def test_config_that_is_not_an_object_does_not_break_listing(
+    client: Any, dirs: List[Path]
+) -> None:
+    """One bad config must not stop the other voices from being listed."""
+    (dirs[0] / "not-object.onnx").write_bytes(b"x")
+    (dirs[0] / "not-object.onnx.json").write_text("[]", encoding="utf-8")
+
+    response = client.get("/api/piper/voices")
+    assert response.status_code == 200
+    voices = {v["name"]: v for v in response.get_json()["voices"]}
+    assert "error" in voices["not-object"]
+    assert "in-data1" in voices
+
+
 def _leftovers(directory: Path) -> List[str]:
     return sorted(p.name for p in directory.iterdir() if p.name.startswith("."))
 

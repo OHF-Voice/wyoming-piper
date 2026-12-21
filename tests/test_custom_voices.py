@@ -114,6 +114,9 @@ def test_unusable_custom_voice_does_not_prevent_startup(data_dir: Path) -> None:
     (data_dir / "orphan.onnx").touch()  # model with no config
     (data_dir / "corrupt.onnx").touch()
     (data_dir / "corrupt.onnx.json").write_text("{not json", encoding="utf-8")
+    # Valid JSON, but not an object
+    (data_dir / "not-object.onnx").touch()
+    (data_dir / "not-object.onnx.json").write_text("[]", encoding="utf-8")
 
     args = argparse.Namespace(
         backend="piper",
@@ -129,6 +132,7 @@ def test_unusable_custom_voice_does_not_prevent_startup(data_dir: Path) -> None:
     names = {v.name for v in wyoming_info.tts[0].voices}
     assert "orphan" not in names
     assert "corrupt" not in names
+    assert "not-object" not in names
     # The usable voices are still advertised
     assert {_MATCHED, _MISMATCHED} <= names
 
