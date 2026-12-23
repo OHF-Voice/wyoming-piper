@@ -482,6 +482,12 @@ def _piper_info(args: argparse.Namespace, voices_info: Dict[str, Any]) -> Info:
         # above so that a "dataset" alias registered there can resolve it.
         _add_custom_voice(args.voice, args, voices_info, voices)
 
+    # Custom voices resolve directly by file name. Only remove a conflicting
+    # dataset alias if the corresponding file was actually usable.
+    for voice in voices:
+        if voice.name in custom_voice_names:
+            voices_info.pop(voice.name, None)
+
     return Info(
         tts=[
             TtsProgram(
