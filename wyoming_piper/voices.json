@@ -1830,8 +1830,8 @@
         },
         "aliases": []
     },
-    "en_US-danny-low": {
-        "key": "en_US-danny-low",
+    "en_US-danny-medium": {
+        "key": "en_US-danny-medium",
         "name": "danny",
         "language": {
             "code": "en_US",
@@ -1841,21 +1841,21 @@
             "name_english": "English",
             "country_english": "United States"
         },
-        "quality": "low",
+        "quality": "medium",
         "num_speakers": 1,
         "speaker_id_map": {},
         "files": {
-            "en/en_US/danny/low/en_US-danny-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "73cc296e178ab3d2a5698179b629cd12"
+            "en/en_US/danny/medium/en_US-danny-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "b5586a212753fbe04c96645d204ee9f2"
             },
-            "en/en_US/danny/low/en_US-danny-low.onnx.json": {
-                "size_bytes": 4166,
-                "md5_digest": "c0aa454db4e5a6581e45799c79aa99c6"
+            "en/en_US/danny/medium/en_US-danny-medium.onnx.json": {
+                "size_bytes": 6390,
+                "md5_digest": "be367f1d41227651283cd3fbda4987f4"
             },
-            "en/en_US/danny/low/MODEL_CARD": {
-                "size_bytes": 275,
-                "md5_digest": "62d30d0cccea265949980cb48212ebee"
+            "en/en_US/danny/medium/MODEL_CARD": {
+                "size_bytes": 607,
+                "md5_digest": "60e2f6414192bd422fb64a27c5653d1c"
             }
         },
         "aliases": []
@@ -4979,8 +4979,8 @@
         },
         "aliases": []
     },
-    "fr_FR-gilles-low": {
-        "key": "fr_FR-gilles-low",
+    "fr_FR-gilles-medium": {
+        "key": "fr_FR-gilles-medium",
         "name": "gilles",
         "language": {
             "code": "fr_FR",
@@ -4990,26 +4990,24 @@
             "name_english": "French",
             "country_english": "France"
         },
-        "quality": "low",
+        "quality": "medium",
         "num_speakers": 1,
         "speaker_id_map": {},
         "files": {
-            "fr/fr_FR/gilles/low/fr_FR-gilles-low.onnx": {
-                "size_bytes": 63104526,
-                "md5_digest": "f984386d1f0927597f09a3ec10b11b5d"
+            "fr/fr_FR/gilles/medium/fr_FR-gilles-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "2e7bb19505065fe3bb35a5c57b91d7ae"
             },
-            "fr/fr_FR/gilles/low/fr_FR-gilles-low.onnx.json": {
-                "size_bytes": 4158,
-                "md5_digest": "38b1775fef8b9de50f15f63c5d8b8643"
+            "fr/fr_FR/gilles/medium/fr_FR-gilles-medium.onnx.json": {
+                "size_bytes": 6390,
+                "md5_digest": "a55b6d2966c571aab22feaa238651bfa"
             },
-            "fr/fr_FR/gilles/low/MODEL_CARD": {
-                "size_bytes": 300,
-                "md5_digest": "9317af9efdb0d9986d42357b180f06e2"
+            "fr/fr_FR/gilles/medium/MODEL_CARD": {
+                "size_bytes": 595,
+                "md5_digest": "62ecb6dd2eff5790a2849899c1bee982"
             }
         },
-        "aliases": [
-            "fr-gilles-low"
-        ]
+        "aliases": []
     },
     "fr_FR-mls-medium": {
         "key": "fr_FR-mls-medium",
@@ -8069,6 +8067,36 @@
             "tr/tr_TR/dfki/medium/MODEL_CARD": {
                 "size_bytes": 642,
                 "md5_digest": "c64a8ec1c5e151e19a6eb2bbda783522"
+            }
+        },
+        "aliases": []
+    },
+    "tt_RU-issai_female-medium": {
+        "key": "tt_RU-issai_female-medium",
+        "name": "issai_female",
+        "language": {
+            "code": "tt_RU",
+            "family": "tt",
+            "region": "RU",
+            "name_native": "Татарча",
+            "name_english": "Tatar",
+            "country_english": "Russia"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "tt/tt_RU/issai_female/medium/tt_RU-issai_female-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "f089c615d2e7ae595dcc1df8c6cb03e9"
+            },
+            "tt/tt_RU/issai_female/medium/tt_RU-issai_female-medium.onnx.json": {
+                "size_bytes": 6191,
+                "md5_digest": "c453bd3555392b18d30fd7e95052577c"
+            },
+            "tt/tt_RU/issai_female/medium/MODEL_CARD": {
+                "size_bytes": 582,
+                "md5_digest": "a4acb86135cffccd012f4b01a1e03433"
             }
         },
         "aliases": []
