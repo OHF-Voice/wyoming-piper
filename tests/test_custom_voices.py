@@ -233,3 +233,24 @@ def test_catalog_voice_not_shadowed_by_dataset_alias(data_dir: Path) -> None:
     _info_factory, voices_info = _setup_piper(args)
 
     assert _resolve(voices_info, "en_US-lessac-medium") == "en_US-lessac-medium"
+
+
+@pytest.mark.parametrize("alias_owner", ["a-copy", "z-copy"])
+def test_custom_voice_not_shadowed_by_dataset_alias(
+    data_dir: Path, alias_owner: str
+) -> None:
+    """Real custom file names win regardless of scan order."""
+    _write_voice(data_dir, "my-voice", dataset="my-voice")
+    _write_voice(data_dir, alias_owner, dataset="my-voice")
+    args = argparse.Namespace(
+        backend="piper",
+        voice=_MATCHED,
+        data_dir=[str(data_dir)],
+        download_dir=str(data_dir),
+        update_voices=False,
+        no_streaming=False,
+    )
+    _info_factory, voices_info = _setup_piper(args)
+
+    assert _resolve(voices_info, "my-voice") == "my-voice"
+    assert _resolve(voices_info, alias_owner) == alias_owner
