@@ -270,16 +270,16 @@ class PiperEventHandler(AsyncEventHandler):
                 # Default voice
                 voice_name = self.cli_args.voice
 
-            if voice_name == self.cli_args.voice:
-                # Default speaker
-                voice_speaker = voice_speaker or self.cli_args.speaker
-
             assert voice_name is not None
 
-            # Resolve alias
+            # Either the request or --voice can use an alias for the same voice.
             voice_info = self.voices_info.get(voice_name, {})
             voice_name = voice_info.get("key", voice_name)
             assert voice_name is not None
+
+            default_info = self.voices_info.get(self.cli_args.voice, {})
+            if voice_name == default_info.get("key", self.cli_args.voice):
+                voice_speaker = voice_speaker or self.cli_args.speaker
 
         with tempfile.NamedTemporaryFile(mode="wb+", suffix=".wav") as output_file:
             async with _VOICE_LOCK:

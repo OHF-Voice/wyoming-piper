@@ -1,14 +1,21 @@
-"""Tests that a finished text stream doesn't swallow later requests."""
+"""Tests for synthesizing speech on a client connection."""
 
 import argparse
 import asyncio
 import wave
-from typing import List
+from typing import List, Optional
+from unittest.mock import ANY, AsyncMock, Mock
 
 import pytest
 from wyoming.audio import AudioStart, AudioStop
 from wyoming.event import Event
-from wyoming.tts import Synthesize, SynthesizeChunk, SynthesizeStart, SynthesizeStop
+from wyoming.tts import (
+    Synthesize,
+    SynthesizeChunk,
+    SynthesizeStart,
+    SynthesizeStop,
+    SynthesizeVoice,
+)
 
 from wyoming_piper.handler import PiperEventHandler
 
@@ -41,6 +48,39 @@ def _handler(monkeypatch: pytest.MonkeyPatch) -> PiperEventHandler:
 
     monkeypatch.setattr(handler, "_synthesize_piper", synthesize)
     return handler
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("default", "requested", "speaker", "expected"),
+    [
+        ("legacy", "current", None, "alice"),
+        ("current", "legacy", None, "alice"),
+        ("legacy", "current", "bob", "bob"),
+        ("legacy", "other", None, None),
+    ],
+)
+async def test_default_speaker_follows_voice_alias(
+    monkeypatch: pytest.MonkeyPatch,
+    default: str,
+    requested: str,
+    speaker: Optional[str],
+    expected: Optional[str],
+) -> None:
+    """--speaker applies to the default voice under either name."""
+    handler = _handler(monkeypatch)
+    handler.cli_args.voice = default
+    handler.cli_args.speaker = "alice"
+    handler.voices_info["legacy"] = {"_is_alias": True, "key": "current"}
+    synthesize = Mock(wraps=handler._synthesize_piper)
+    monkeypatch.setattr(handler, "_synthesize_piper", synthesize)
+    monkeypatch.setattr(handler, "write_event", AsyncMock())
+
+    voice = SynthesizeVoice(name=requested, speaker=speaker)
+    await handler.handle_event(Synthesize(text="Hello.", voice=voice).event())
+
+    resolved = "current" if requested == "legacy" else requested
+    synthesize.assert_called_once_with("Hello.", ANY, resolved, expected)
 
 
 @pytest.mark.asyncio
