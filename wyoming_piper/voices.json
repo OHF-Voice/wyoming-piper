@@ -7660,6 +7660,41 @@
         },
         "aliases": []
     },
+    "st_ZA-google-medium": {
+        "key": "st_ZA-google-medium",
+        "name": "google",
+        "language": {
+            "code": "st_ZA",
+            "family": "st",
+            "region": "ZA",
+            "name_native": "Sesotho",
+            "name_english": "Sesotho",
+            "country_english": "South Africa"
+        },
+        "quality": "medium",
+        "num_speakers": 4,
+        "speaker_id_map": {
+            "sso_8596": 0,
+            "sso_1801": 1,
+            "sso_1367": 2,
+            "sso_0493": 3
+        },
+        "files": {
+            "st/st_ZA/google/medium/st_ZA-google-medium.onnx": {
+                "size_bytes": 76757937,
+                "md5_digest": "ddf0d5aa390126b2c24f88fca5409c29"
+            },
+            "st/st_ZA/google/medium/st_ZA-google-medium.onnx.json": {
+                "size_bytes": 6113,
+                "md5_digest": "1ce6a70734a4231f7b0de2d7e40e001d"
+            },
+            "st/st_ZA/google/medium/MODEL_CARD": {
+                "size_bytes": 735,
+                "md5_digest": "1e2e3d8098f06ce13132a6a0c8e2ca6a"
+            }
+        },
+        "aliases": []
+    },
     "sv_SE-alma-medium": {
         "key": "sv_SE-alma-medium",
         "name": "alma",
@@ -8037,6 +8072,41 @@
             "th/th_TH/tsync2/medium/MODEL_CARD": {
                 "size_bytes": 635,
                 "md5_digest": "7f0661fbfe98898f871a4a71b667bb79"
+            }
+        },
+        "aliases": []
+    },
+    "tn_ZA-google-medium": {
+        "key": "tn_ZA-google-medium",
+        "name": "google",
+        "language": {
+            "code": "tn_ZA",
+            "family": "tn",
+            "region": "ZA",
+            "name_native": "Setswana",
+            "name_english": "Tswana",
+            "country_english": "South Africa"
+        },
+        "quality": "medium",
+        "num_speakers": 4,
+        "speaker_id_map": {
+            "tsn_1932": 0,
+            "tsn_0045": 1,
+            "tsn_3342": 2,
+            "tsn_4850": 3
+        },
+        "files": {
+            "tn/tn_ZA/google/medium/tn_ZA-google-medium.onnx": {
+                "size_bytes": 76757937,
+                "md5_digest": "2543841055e2e0f2e890284f302740a7"
+            },
+            "tn/tn_ZA/google/medium/tn_ZA-google-medium.onnx.json": {
+                "size_bytes": 6101,
+                "md5_digest": "95d092ae4d37960fd24136f87081e8d3"
+            },
+            "tn/tn_ZA/google/medium/MODEL_CARD": {
+                "size_bytes": 737,
+                "md5_digest": "c73987ac447818d776953d9426791acf"
             }
         },
         "aliases": []
@@ -8506,6 +8576,44 @@
         "aliases": [
             "vi-vivos-x-low"
         ]
+    },
+    "xh_ZA-google-medium": {
+        "key": "xh_ZA-google-medium",
+        "name": "google",
+        "language": {
+            "code": "xh_ZA",
+            "family": "xh",
+            "region": "ZA",
+            "name_native": "isiXhosa",
+            "name_english": "Xhosa",
+            "country_english": "South Africa"
+        },
+        "quality": "medium",
+        "num_speakers": 7,
+        "speaker_id_map": {
+            "xho_5680": 0,
+            "xho_6975": 1,
+            "xho_5378": 2,
+            "xho_1547": 3,
+            "xho_0050": 4,
+            "xho_9446": 5,
+            "xho_4280": 6
+        },
+        "files": {
+            "xh/xh_ZA/google/medium/xh_ZA-google-medium.onnx": {
+                "size_bytes": 76764081,
+                "md5_digest": "cd12944301b3516079a189ec31b0579c"
+            },
+            "xh/xh_ZA/google/medium/xh_ZA-google-medium.onnx.json": {
+                "size_bytes": 6283,
+                "md5_digest": "96ca23b904de04e6ff096dee4e88f948"
+            },
+            "xh/xh_ZA/google/medium/MODEL_CARD": {
+                "size_bytes": 734,
+                "md5_digest": "449dd00b0c6e0a2e51f6af18c7c3cc2a"
+            }
+        },
+        "aliases": []
     },
     "zh_CN-chaowen-medium": {
         "key": "zh_CN-chaowen-medium",
