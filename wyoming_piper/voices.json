@@ -8661,16 +8661,16 @@
         "speaker_id_map": {},
         "files": {
             "zh/zh_CN/huayan/medium/zh_CN-huayan-medium.onnx": {
-                "size_bytes": 63201294,
-                "md5_digest": "40cdb7930ff91b81574d5f0489e076ea"
+                "size_bytes": 63221984,
+                "md5_digest": "3a41d97928e636ce5b900b8aff3944d1"
             },
             "zh/zh_CN/huayan/medium/zh_CN-huayan-medium.onnx.json": {
-                "size_bytes": 4822,
-                "md5_digest": "1fda3ec1d0d3a5a74064397ea8fe0af0"
+                "size_bytes": 4433,
+                "md5_digest": "fe5977d8d6c226fd7160554c29c49a9f"
             },
             "zh/zh_CN/huayan/medium/MODEL_CARD": {
-                "size_bytes": 276,
-                "md5_digest": "b23255ace0cda4c2e02134d8a70c2e03"
+                "size_bytes": 549,
+                "md5_digest": "447eef999b8e568a167319a22d0504d9"
             }
         },
         "aliases": []
