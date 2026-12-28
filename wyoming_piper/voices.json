@@ -129,6 +129,66 @@
         },
         "aliases": []
     },
+    "as_IN-rasa_female-medium": {
+        "key": "as_IN-rasa_female-medium",
+        "name": "rasa_female",
+        "language": {
+            "code": "as_IN",
+            "family": "as",
+            "region": "IN",
+            "name_native": "অসমীয়া",
+            "name_english": "Assamese",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "78a87597cc665f8b342a71388be06503"
+            },
+            "as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.onnx.json": {
+                "size_bytes": 6186,
+                "md5_digest": "95e753fe6ce6188ef1155fd2674eab9a"
+            },
+            "as/as_IN/rasa_female/medium/MODEL_CARD": {
+                "size_bytes": 1074,
+                "md5_digest": "56314fc343a3c9d75b17ceaa5216d7ba"
+            }
+        },
+        "aliases": []
+    },
+    "as_IN-rasa_male-medium": {
+        "key": "as_IN-rasa_male-medium",
+        "name": "rasa_male",
+        "language": {
+            "code": "as_IN",
+            "family": "as",
+            "region": "IN",
+            "name_native": "অসমীয়া",
+            "name_english": "Assamese",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "as/as_IN/rasa_male/medium/as_IN-rasa_male-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "95ca7319b80b92fd51ebe90620fb0192"
+            },
+            "as/as_IN/rasa_male/medium/as_IN-rasa_male-medium.onnx.json": {
+                "size_bytes": 6239,
+                "md5_digest": "4c0b5600264754569884250baead0d81"
+            },
+            "as/as_IN/rasa_male/medium/MODEL_CARD": {
+                "size_bytes": 1035,
+                "md5_digest": "feb0fe6b82305817e9a93b722bc87fec"
+            }
+        },
+        "aliases": []
+    },
     "bg_BG-dimitar-medium": {
         "key": "bg_BG-dimitar-medium",
         "name": "dimitar",
@@ -7072,6 +7132,66 @@
         "aliases": [
             "no-talesyntese-medium"
         ]
+    },
+    "or_IN-rasa_female-medium": {
+        "key": "or_IN-rasa_female-medium",
+        "name": "rasa_female",
+        "language": {
+            "code": "or_IN",
+            "family": "or",
+            "region": "IN",
+            "name_native": "ଓଡ଼ିଆ",
+            "name_english": "Odia",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "008110ad0f30a604a69f23b18c7199df"
+            },
+            "or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.onnx.json": {
+                "size_bytes": 6160,
+                "md5_digest": "65a6d9d230263a9da38dbdf0d82a5861"
+            },
+            "or/or_IN/rasa_female/medium/MODEL_CARD": {
+                "size_bytes": 1009,
+                "md5_digest": "773f95af79ecfbccebfb3d3f7cfc728b"
+            }
+        },
+        "aliases": []
+    },
+    "or_IN-rasa_male-medium": {
+        "key": "or_IN-rasa_male-medium",
+        "name": "rasa_male",
+        "language": {
+            "code": "or_IN",
+            "family": "or",
+            "region": "IN",
+            "name_native": "ଓଡ଼ିଆ",
+            "name_english": "Odia",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "or/or_IN/rasa_male/medium/or_IN-rasa_male-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "ccd23a3595fb70f2c26142c601a268c9"
+            },
+            "or/or_IN/rasa_male/medium/or_IN-rasa_male-medium.onnx.json": {
+                "size_bytes": 6134,
+                "md5_digest": "1e071932e5a52b3aad59496300757bd9"
+            },
+            "or/or_IN/rasa_male/medium/MODEL_CARD": {
+                "size_bytes": 970,
+                "md5_digest": "1d2298702f532256a1516c5e838e1592"
+            }
+        },
+        "aliases": []
     },
     "pl_PL-darkman-medium": {
         "key": "pl_PL-darkman-medium",
