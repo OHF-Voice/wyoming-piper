@@ -523,6 +523,8 @@ def _add_custom_voice(
         )
         with open(custom_config_path, "r", encoding="utf-8") as custom_config_file:
             custom_config = json.load(custom_config_file)
+        if not isinstance(custom_config, dict):
+            raise ValueError("config is not a JSON object")
     except VoiceNotFoundError:
         _LOGGER.warning(
             "Skipping custom voice '%s': no matching .onnx and .onnx.json pair",

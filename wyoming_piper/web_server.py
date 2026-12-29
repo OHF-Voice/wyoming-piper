@@ -80,6 +80,8 @@ def _piper_voice_metadata(config_path: Path) -> Dict[str, Any]:
     try:
         with open(config_path, "r", encoding="utf-8") as config_file:
             config = json.load(config_file)
+        if not isinstance(config, dict):
+            raise ValueError("config is not a JSON object")
     except (OSError, ValueError) as err:
         _LOGGER.warning("Could not read Piper config %s: %s", config_path, err)
         meta["error"] = f"Could not read config: {err}"
@@ -314,14 +316,20 @@ def make_web_server(cli_args: argparse.Namespace) -> Flask:
                 400,
             )
 
-        # Config must be valid JSON (and it becomes <base>.onnx.json regardless
-        # of the uploaded filename).
+        # Config must be a JSON object (and it becomes <base>.onnx.json
+        # regardless of the uploaded filename).
         config_bytes = config_file.read()
         try:
-            json.loads(config_bytes)
+            config = json.loads(config_bytes)
         except ValueError as err:
             return (
                 jsonify({"ok": False, "error": f"Config is not valid JSON: {err}"}),
+                400,
+            )
+
+        if not isinstance(config, dict):
+            return (
+                jsonify({"ok": False, "error": "Config must be a JSON object"}),
                 400,
             )
 
