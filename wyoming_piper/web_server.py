@@ -37,6 +37,8 @@ from flask import Flask, jsonify, render_template_string, request
 from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.serving import make_server
 
+from .lexicon import ESPEAK_LOCK, get_lexicons, is_valid_language
+
 _LOGGER = logging.getLogger(__name__)
 
 # Shown after any change. The Wyoming server picks voices up on its own, but a
@@ -95,6 +97,7 @@ def _piper_voice_metadata(config_path: Path) -> Dict[str, Any]:
     if num_speakers is None and isinstance(config.get("speaker_id_map"), dict):
         num_speakers = len(config["speaker_id_map"]) or None
     meta["num_speakers"] = num_speakers
+    meta["espeak_voice"] = config.get("espeak", {}).get("voice")
     return meta
 
 
@@ -386,6 +389,120 @@ def make_web_server(cli_args: argparse.Namespace) -> Flask:
 
         _LOGGER.info("Deleted custom Piper voice: %s (%s)", name, ", ".join(removed))
         return jsonify({"ok": True, "message": RELOAD_MESSAGE})
+
+    # --- Pronunciation lexicons --------------------------------------------
+
+    # getattr for callers predating --lexicon-dir
+    lexicon_dir = getattr(cli_args, "lexicon_dir", None)
+    lexicons = get_lexicons(lexicon_dir) if lexicon_dir else None
+    phonemizers: Dict[str, Any] = {}
+
+    def _lexicon_disabled():  # type: ignore[no-untyped-def]
+        return (
+            jsonify(
+                {
+                    "ok": False,
+                    "error": "No lexicon directory is configured (--lexicon-dir)",
+                }
+            ),
+            400,
+        )
+
+    @flask_app.route("/api/lexicons", methods=["GET"])
+    def lexicon_list():  # type: ignore[no-untyped-def]
+        # Languages of the installed voices, offered for new lexicons
+        voice_languages = sorted(
+            {
+                v["espeak_voice"]
+                for v in _list_piper_voices(voice_dirs, set())
+                if is_valid_language(v.get("espeak_voice"))
+            }
+        )
+        return jsonify(
+            {
+                "enabled": lexicons is not None,
+                "lexicon_dir": lexicon_dir,
+                "lexicons": lexicons.list() if lexicons else [],
+                "voice_languages": voice_languages,
+            }
+        )
+
+    @flask_app.route("/api/lexicons/<language>", methods=["GET"])
+    def lexicon_get(language: str):  # type: ignore[no-untyped-def]
+        if lexicons is None:
+            return _lexicon_disabled()
+        if not is_valid_language(language):
+            return jsonify({"ok": False, "error": "Invalid language"}), 400
+
+        return jsonify(
+            {"ok": True, "language": language, "text": lexicons.read(language)}
+        )
+
+    @flask_app.route("/api/lexicons/<language>", methods=["POST"])
+    def lexicon_save(language: str):  # type: ignore[no-untyped-def]
+        if lexicons is None:
+            return _lexicon_disabled()
+        if not is_valid_language(language):
+            return jsonify({"ok": False, "error": "Invalid language"}), 400
+
+        entries, errors = lexicons.write(language, request.form.get("text") or "")
+        _LOGGER.info("Saved lexicon %s (%s entries)", language, len(entries))
+        return jsonify(
+            {
+                "ok": True,
+                "entries": len(entries),
+                "errors": errors,
+                "message": (
+                    f"Lexicon '{language}' saved with {len(entries)} entries. "
+                    "It applies from the next sentence on."
+                ),
+            }
+        )
+
+    @flask_app.route("/api/lexicons/<language>/delete", methods=["POST"])
+    def lexicon_delete(language: str):  # type: ignore[no-untyped-def]
+        if lexicons is None:
+            return _lexicon_disabled()
+        if not is_valid_language(language):
+            return jsonify({"ok": False, "error": "Invalid language"}), 400
+        if not lexicons.delete(language):
+            return jsonify({"ok": False, "error": f"No lexicon '{language}'"}), 404
+
+        _LOGGER.info("Deleted lexicon %s", language)
+        return jsonify({"ok": True, "message": f"Lexicon '{language}' deleted."})
+
+    @flask_app.route("/api/phonemize", methods=["POST"])
+    def phonemize():  # type: ignore[no-untyped-def]
+        """espeak-ng's phonemes for a text, as a starting point for an entry."""
+        language = (request.form.get("language") or "").strip()
+        text = (request.form.get("text") or "").strip()
+        if not is_valid_language(language):
+            return jsonify({"ok": False, "error": "Invalid language"}), 400
+        if not text:
+            return jsonify({"ok": False, "error": "Nothing to look up"}), 400
+
+        try:
+            if "espeak" not in phonemizers:
+                from piper_tts.phonemize_espeak import EspeakPhonemizer
+
+                phonemizers["espeak"] = EspeakPhonemizer()
+
+            with ESPEAK_LOCK:
+                sentences = phonemizers["espeak"].phonemize(language, text)
+        except Exception as err:  # noqa: BLE001 - reported to the user
+            return (
+                jsonify({"ok": False, "error": f"Could not phonemize: {err}"}),
+                400,
+            )
+
+        result: Dict[str, Any] = {
+            "ok": True,
+            "phonemes": " ".join("".join(sentence) for sentence in sentences),
+        }
+        if lexicons is not None:
+            result["with_lexicon"] = lexicons.apply(text, language)
+
+        return jsonify(result)
 
     # --- OmniVoice ---------------------------------------------------------
 
@@ -717,6 +834,13 @@ INDEX_HTML = r"""<!doctype html>
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
   @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
   .req { color: var(--danger); }
+  button.link {
+    background: transparent; border: none; color: var(--accent);
+    padding: .2rem .3rem; cursor: pointer; text-decoration: underline;
+  }
+  textarea.code { font-family: ui-monospace, Menlo, Consolas, monospace; min-height: 14rem; }
+  /* "display: grid" above would otherwise override the hidden attribute */
+  form.add[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -748,6 +872,59 @@ INDEX_HTML = r"""<!doctype html>
             <input type="file" name="config" accept=".json" required></label>
         </div>
         <div><button type="submit">Upload voice</button></div>
+      </form>
+    </details>
+  </section>
+
+  <!-- Pronunciation ----------------------------------------------------- -->
+  <section id="lexicon">
+    <div class="sec-head">
+      <h2>Pronunciation</h2>
+    </div>
+    <div id="lexicon-warn"></div>
+    <p class="sub">Fix words that are said wrongly. A lexicon applies to every voice of its
+      language, one entry per line: <code>word = phonemes</code> says the phonemes
+      (espeak-ng IPA, see <a href="#phonemize-wrap" class="phonemize-open">Look up
+      phonemes</a> below), <code>word &gt; text</code> says other words instead. Matching
+      ignores case. Saved changes apply from the next sentence on.</p>
+    <div id="lexicon-list"><p class="empty">Loading…</p></div>
+
+    <form class="add" id="lexicon-form" hidden>
+      <label><span id="lexicon-title">Lexicon</span>
+        <textarea class="code" name="text" id="lexicon-text" rows="12" spellcheck="false"
+          placeholder="Phenomenon = fenˈoːmeːn&#10;HA > Home Assistant"></textarea></label>
+      <p class="sub">Phonemes for a new entry: <a href="#phonemize-wrap"
+        class="phonemize-open">Look up phonemes</a> below.</p>
+      <div>
+        <button type="submit">Save lexicon</button>
+        <button type="button" class="secondary" id="lexicon-close">Close</button>
+      </div>
+    </form>
+
+    <details id="lexicon-add-wrap">
+      <summary>Add a lexicon</summary>
+      <form class="add" id="lexicon-add-form">
+        <label><span>Language <span class="req">*</span></span>
+          <select name="language" id="lexicon-add-language" required></select></label>
+        <div><button type="submit">Add lexicon</button></div>
+      </form>
+    </details>
+
+    <details id="phonemize-wrap">
+      <summary>Look up phonemes</summary>
+      <form class="add" id="phonemize-form">
+        <p class="sub">Shows the phonemes espeak-ng makes of a word in the chosen
+          language: what every voice of that language says without a lexicon entry.
+          With a lexicon open, <em>Add to lexicon</em> copies them into a new entry; then
+          fix only the wrong part, such as the stress mark <code>ˈ</code>.</p>
+        <div class="row">
+          <label><span>Language <span class="req">*</span></span>
+            <select name="language" id="phonemize-language" required></select></label>
+          <label><span>Word <span class="req">*</span></span>
+            <input type="text" name="text" placeholder="e.g. Phenomenon" required></label>
+        </div>
+        <div><button type="submit">Look up</button></div>
+        <div id="phonemize-result"></div>
       </form>
     </details>
   </section>
@@ -956,10 +1133,151 @@ el("omni-form").addEventListener("submit", async (ev) => {
   finally { btn.disabled = false; }
 });
 
+let LEXICON = null;  // language open in the editor
+
+function languageOptions(languages, selected) {
+  return languages.map(l => '<option value="' + esc(l) + '"' +
+    (l === selected ? " selected" : "") + ">" + esc(l) + "</option>").join("");
+}
+
+async function loadLexicons() {
+  const r = await fetch(api("/api/lexicons"));
+  const data = await r.json();
+  if (!data.enabled) {
+    sectionMsg("lexicon-warn", "warn",
+      "No lexicon directory is configured (--lexicon-dir), so lexicons cannot be edited.");
+    el("lexicon-list").innerHTML = "";
+    el("lexicon-add-form").querySelectorAll("select,button").forEach(e => e.disabled = true);
+    el("lexicon-add-wrap").open = false;
+  }
+
+  // Lexicons can be added for the languages of the installed voices
+  const known = data.lexicons.map(l => l.language);
+  const addable = data.voice_languages.filter(l => !known.includes(l));
+  el("lexicon-add-language").innerHTML = addable.length
+    ? languageOptions(addable)
+    : '<option value="" disabled selected>Every voice language has a lexicon</option>';
+  el("lexicon-add-form").querySelector("button").disabled = !data.enabled || !addable.length;
+
+  const lookup = known.concat(data.voice_languages).filter((l, i, all) => all.indexOf(l) === i);
+  el("phonemize-language").innerHTML = languageOptions(lookup.sort(), LEXICON || lookup[0]);
+
+  if (!data.enabled) return;
+  if (!data.lexicons.length) {
+    el("lexicon-list").innerHTML = '<p class="empty">No lexicons yet.</p>';
+    return;
+  }
+  el("lexicon-list").innerHTML =
+    "<table><thead><tr><th>Language</th><th>Entries</th><th>Skipped lines</th><th></th>" +
+    "</tr></thead><tbody>" + data.lexicons.map(l =>
+      "<tr><td class='voice-name'>" + esc(l.language) + "</td>" +
+      "<td class='mono'>" + esc(l.entries) + "</td>" +
+      "<td class='mono'>" + esc(l.errors || "") + "</td>" +
+      "<td><button class='link' data-edit='" + esc(l.language) + "'>Edit</button>" +
+      "<button class='link-danger' data-delete='" + esc(l.language) + "'>Delete</button>" +
+      "</td></tr>").join("") + "</tbody></table>";
+  el("lexicon-list").querySelectorAll("button[data-edit]").forEach(b =>
+    b.addEventListener("click", () => openLexicon(b.dataset.edit)));
+  el("lexicon-list").querySelectorAll("button[data-delete]").forEach(b =>
+    b.addEventListener("click", () => deleteLexicon(b.dataset.delete)));
+}
+
+async function openLexicon(language) {
+  const r = await fetch(api("/api/lexicons/" + encodeURIComponent(language)));
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok || !data.ok) { showGlobal("err", data.error || ("HTTP " + r.status)); return; }
+  LEXICON = language;
+  el("lexicon-title").textContent = "Lexicon '" + language + "'";
+  el("lexicon-text").value = data.text;
+  el("lexicon-form").hidden = false;
+  el("phonemize-language").value = language;
+  el("lexicon-text").focus();
+}
+
+function closeLexicon() {
+  LEXICON = null;
+  el("lexicon-form").hidden = true;
+}
+
+async function deleteLexicon(language) {
+  if (!confirm("Delete the lexicon '" + language + "'? Its entries are removed.")) return;
+  try {
+    const d = await postForm(
+      api("/api/lexicons/" + encodeURIComponent(language) + "/delete"), new FormData());
+    showGlobal("ok", d.message);
+    if (LEXICON === language) closeLexicon();
+    loadLexicons();
+  } catch (e) { showGlobal("err", e.message); }
+}
+
+el("lexicon-close").addEventListener("click", closeLexicon);
+
+document.querySelectorAll("a.phonemize-open").forEach(a =>
+  a.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    el("phonemize-wrap").open = true;
+    el("phonemize-wrap").scrollIntoView({ behavior: "smooth", block: "start" });
+    el("phonemize-form").querySelector("input[name=text]").focus({ preventScroll: true });
+  }));
+
+el("lexicon-add-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const language = new FormData(ev.target).get("language");
+  if (!language) return;
+  const btn = ev.target.querySelector("button");
+  btn.disabled = true; showGlobal("", "");
+  try {
+    const fd = new FormData(); fd.append("text", "");
+    await postForm(api("/api/lexicons/" + encodeURIComponent(language)), fd);
+    el("lexicon-add-wrap").open = false;
+    await loadLexicons();
+    openLexicon(language);
+  } catch (e) { showGlobal("err", e.message); }
+  finally { btn.disabled = false; }
+});
+
+el("lexicon-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const btn = ev.target.querySelector("button[type=submit]");
+  btn.disabled = true; showGlobal("", "");
+  try {
+    const d = await postForm(
+      api("/api/lexicons/" + encodeURIComponent(LEXICON)), new FormData(ev.target));
+    showGlobal(d.errors.length ? "warn" : "ok",
+      d.message + (d.errors.length ? " Skipped: " + d.errors.join("; ") : ""));
+    loadLexicons();
+  } catch (e) { showGlobal("err", e.message); }
+  finally { btn.disabled = false; }
+});
+
+el("phonemize-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const fd = new FormData(ev.target);
+  const word = fd.get("text").trim();
+  const language = fd.get("language");
+  try {
+    const d = await postForm(api("/api/phonemize"), fd);
+    let html = '<p><code>' + esc(d.phonemes) + '</code></p>';
+    if (d.with_lexicon && d.with_lexicon !== word) {
+      html += '<p class="sub">With the lexicon: <code>' + esc(d.with_lexicon) + '</code></p>';
+    }
+    const canAdd = LEXICON === language;
+    if (canAdd) html += '<button type="button" class="secondary" id="phonemize-add">Add to lexicon</button>';
+    el("phonemize-result").innerHTML = html;
+    if (canAdd) {
+      el("phonemize-add").addEventListener("click", () => {
+        const text = el("lexicon-text");
+        text.value = text.value.replace(/\s*$/, "\n") + word + " = " + d.phonemes + "\n";
+        text.focus();
+      });
+    }
+  } catch (e) { el("phonemize-result").innerHTML = '<div class="note err">' + esc(e.message) + '</div>'; }
+});
+
 (async function init() {
   try {
     await loadStatus();
-    await Promise.all([loadPiper(), loadOmni()]);
+    await Promise.all([loadPiper(), loadOmni(), loadLexicons()]);
   } catch (e) {
     showGlobal("err", "Failed to load: " + e.message);
   }
