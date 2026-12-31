@@ -129,6 +129,66 @@
         },
         "aliases": []
     },
+    "as_IN-rasa_female-medium": {
+        "key": "as_IN-rasa_female-medium",
+        "name": "rasa_female",
+        "language": {
+            "code": "as_IN",
+            "family": "as",
+            "region": "IN",
+            "name_native": "অসমীয়া",
+            "name_english": "Assamese",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "78a87597cc665f8b342a71388be06503"
+            },
+            "as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.onnx.json": {
+                "size_bytes": 6186,
+                "md5_digest": "95e753fe6ce6188ef1155fd2674eab9a"
+            },
+            "as/as_IN/rasa_female/medium/MODEL_CARD": {
+                "size_bytes": 1074,
+                "md5_digest": "56314fc343a3c9d75b17ceaa5216d7ba"
+            }
+        },
+        "aliases": []
+    },
+    "as_IN-rasa_male-medium": {
+        "key": "as_IN-rasa_male-medium",
+        "name": "rasa_male",
+        "language": {
+            "code": "as_IN",
+            "family": "as",
+            "region": "IN",
+            "name_native": "অসমীয়া",
+            "name_english": "Assamese",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "as/as_IN/rasa_male/medium/as_IN-rasa_male-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "95ca7319b80b92fd51ebe90620fb0192"
+            },
+            "as/as_IN/rasa_male/medium/as_IN-rasa_male-medium.onnx.json": {
+                "size_bytes": 6239,
+                "md5_digest": "4c0b5600264754569884250baead0d81"
+            },
+            "as/as_IN/rasa_male/medium/MODEL_CARD": {
+                "size_bytes": 1035,
+                "md5_digest": "feb0fe6b82305817e9a93b722bc87fec"
+            }
+        },
+        "aliases": []
+    },
     "bg_BG-dimitar-medium": {
         "key": "bg_BG-dimitar-medium",
         "name": "dimitar",
@@ -202,6 +262,66 @@
             "bn/bn_BD/google/medium/MODEL_CARD": {
                 "size_bytes": 2551,
                 "md5_digest": "4c1576282849a985ecc9a2b34b57c999"
+            }
+        },
+        "aliases": []
+    },
+    "bn_IN-rasa_female-medium": {
+        "key": "bn_IN-rasa_female-medium",
+        "name": "rasa_female",
+        "language": {
+            "code": "bn_IN",
+            "family": "bn",
+            "region": "IN",
+            "name_native": "বাংলা",
+            "name_english": "Bengali",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "bn/bn_IN/rasa_female/medium/bn_IN-rasa_female-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "c87626257b94598c13e39540c40b6f82"
+            },
+            "bn/bn_IN/rasa_female/medium/bn_IN-rasa_female-medium.onnx.json": {
+                "size_bytes": 6150,
+                "md5_digest": "b19f083af9270f654c7f37c193b9b71f"
+            },
+            "bn/bn_IN/rasa_female/medium/MODEL_CARD": {
+                "size_bytes": 1147,
+                "md5_digest": "b823242c108be9032b8a9b1dfd15ae02"
+            }
+        },
+        "aliases": []
+    },
+    "bn_IN-rasa_male-medium": {
+        "key": "bn_IN-rasa_male-medium",
+        "name": "rasa_male",
+        "language": {
+            "code": "bn_IN",
+            "family": "bn",
+            "region": "IN",
+            "name_native": "বাংলা",
+            "name_english": "Bengali",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "bn/bn_IN/rasa_male/medium/bn_IN-rasa_male-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "884ad3002ae07e89d682b49e4c11eb20"
+            },
+            "bn/bn_IN/rasa_male/medium/bn_IN-rasa_male-medium.onnx.json": {
+                "size_bytes": 6178,
+                "md5_digest": "34ded89739287f6312f343b927780108"
+            },
+            "bn/bn_IN/rasa_male/medium/MODEL_CARD": {
+                "size_bytes": 1108,
+                "md5_digest": "227ba3385964ff56ae7c6d76592992a7"
             }
         },
         "aliases": []
@@ -5448,6 +5568,66 @@
         },
         "aliases": []
     },
+    "hi_IN-rasa_female-medium": {
+        "key": "hi_IN-rasa_female-medium",
+        "name": "rasa_female",
+        "language": {
+            "code": "hi_IN",
+            "family": "hi",
+            "region": "IN",
+            "name_native": "हिन्दी",
+            "name_english": "Hindi",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "hi/hi_IN/rasa_female/medium/hi_IN-rasa_female-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "8c961a2e134941f17c974e630593fd04"
+            },
+            "hi/hi_IN/rasa_female/medium/hi_IN-rasa_female-medium.onnx.json": {
+                "size_bytes": 6348,
+                "md5_digest": "e124e7b0b6084e9abf2bd76f99479ac1"
+            },
+            "hi/hi_IN/rasa_female/medium/MODEL_CARD": {
+                "size_bytes": 985,
+                "md5_digest": "1b2c868c5dc525dc9152a499823bf1b5"
+            }
+        },
+        "aliases": []
+    },
+    "hi_IN-rasa_male-medium": {
+        "key": "hi_IN-rasa_male-medium",
+        "name": "rasa_male",
+        "language": {
+            "code": "hi_IN",
+            "family": "hi",
+            "region": "IN",
+            "name_native": "हिन्दी",
+            "name_english": "Hindi",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "hi/hi_IN/rasa_male/medium/hi_IN-rasa_male-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "93a272a34aa4b08667ea4b7c0c86e960"
+            },
+            "hi/hi_IN/rasa_male/medium/hi_IN-rasa_male-medium.onnx.json": {
+                "size_bytes": 6346,
+                "md5_digest": "1ea2a49bd3197c2ae249460e0ccfee14"
+            },
+            "hi/hi_IN/rasa_male/medium/MODEL_CARD": {
+                "size_bytes": 946,
+                "md5_digest": "835b17c003491711ff0d969cac81bd8a"
+            }
+        },
+        "aliases": []
+    },
     "hi_IN-rohan-medium": {
         "key": "hi_IN-rohan-medium",
         "name": "rohan",
@@ -7073,6 +7253,66 @@
             "no-talesyntese-medium"
         ]
     },
+    "or_IN-rasa_female-medium": {
+        "key": "or_IN-rasa_female-medium",
+        "name": "rasa_female",
+        "language": {
+            "code": "or_IN",
+            "family": "or",
+            "region": "IN",
+            "name_native": "ଓଡ଼ିଆ",
+            "name_english": "Odia",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "008110ad0f30a604a69f23b18c7199df"
+            },
+            "or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.onnx.json": {
+                "size_bytes": 6160,
+                "md5_digest": "65a6d9d230263a9da38dbdf0d82a5861"
+            },
+            "or/or_IN/rasa_female/medium/MODEL_CARD": {
+                "size_bytes": 1009,
+                "md5_digest": "773f95af79ecfbccebfb3d3f7cfc728b"
+            }
+        },
+        "aliases": []
+    },
+    "or_IN-rasa_male-medium": {
+        "key": "or_IN-rasa_male-medium",
+        "name": "rasa_male",
+        "language": {
+            "code": "or_IN",
+            "family": "or",
+            "region": "IN",
+            "name_native": "ଓଡ଼ିଆ",
+            "name_english": "Odia",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "or/or_IN/rasa_male/medium/or_IN-rasa_male-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "ccd23a3595fb70f2c26142c601a268c9"
+            },
+            "or/or_IN/rasa_male/medium/or_IN-rasa_male-medium.onnx.json": {
+                "size_bytes": 6134,
+                "md5_digest": "1e071932e5a52b3aad59496300757bd9"
+            },
+            "or/or_IN/rasa_male/medium/MODEL_CARD": {
+                "size_bytes": 970,
+                "md5_digest": "1d2298702f532256a1516c5e838e1592"
+            }
+        },
+        "aliases": []
+    },
     "pl_PL-darkman-medium": {
         "key": "pl_PL-darkman-medium",
         "name": "darkman",
@@ -7660,6 +7900,41 @@
         },
         "aliases": []
     },
+    "st_ZA-google-medium": {
+        "key": "st_ZA-google-medium",
+        "name": "google",
+        "language": {
+            "code": "st_ZA",
+            "family": "st",
+            "region": "ZA",
+            "name_native": "Sesotho",
+            "name_english": "Sesotho",
+            "country_english": "South Africa"
+        },
+        "quality": "medium",
+        "num_speakers": 4,
+        "speaker_id_map": {
+            "sso_8596": 0,
+            "sso_1801": 1,
+            "sso_1367": 2,
+            "sso_0493": 3
+        },
+        "files": {
+            "st/st_ZA/google/medium/st_ZA-google-medium.onnx": {
+                "size_bytes": 76757937,
+                "md5_digest": "ddf0d5aa390126b2c24f88fca5409c29"
+            },
+            "st/st_ZA/google/medium/st_ZA-google-medium.onnx.json": {
+                "size_bytes": 6113,
+                "md5_digest": "1ce6a70734a4231f7b0de2d7e40e001d"
+            },
+            "st/st_ZA/google/medium/MODEL_CARD": {
+                "size_bytes": 735,
+                "md5_digest": "1e2e3d8098f06ce13132a6a0c8e2ca6a"
+            }
+        },
+        "aliases": []
+    },
     "sv_SE-alma-medium": {
         "key": "sv_SE-alma-medium",
         "name": "alma",
@@ -8037,6 +8312,41 @@
             "th/th_TH/tsync2/medium/MODEL_CARD": {
                 "size_bytes": 635,
                 "md5_digest": "7f0661fbfe98898f871a4a71b667bb79"
+            }
+        },
+        "aliases": []
+    },
+    "tn_ZA-google-medium": {
+        "key": "tn_ZA-google-medium",
+        "name": "google",
+        "language": {
+            "code": "tn_ZA",
+            "family": "tn",
+            "region": "ZA",
+            "name_native": "Setswana",
+            "name_english": "Tswana",
+            "country_english": "South Africa"
+        },
+        "quality": "medium",
+        "num_speakers": 4,
+        "speaker_id_map": {
+            "tsn_1932": 0,
+            "tsn_0045": 1,
+            "tsn_3342": 2,
+            "tsn_4850": 3
+        },
+        "files": {
+            "tn/tn_ZA/google/medium/tn_ZA-google-medium.onnx": {
+                "size_bytes": 76757937,
+                "md5_digest": "2543841055e2e0f2e890284f302740a7"
+            },
+            "tn/tn_ZA/google/medium/tn_ZA-google-medium.onnx.json": {
+                "size_bytes": 6101,
+                "md5_digest": "95d092ae4d37960fd24136f87081e8d3"
+            },
+            "tn/tn_ZA/google/medium/MODEL_CARD": {
+                "size_bytes": 737,
+                "md5_digest": "c73987ac447818d776953d9426791acf"
             }
         },
         "aliases": []
@@ -8507,6 +8817,44 @@
             "vi-vivos-x-low"
         ]
     },
+    "xh_ZA-google-medium": {
+        "key": "xh_ZA-google-medium",
+        "name": "google",
+        "language": {
+            "code": "xh_ZA",
+            "family": "xh",
+            "region": "ZA",
+            "name_native": "isiXhosa",
+            "name_english": "Xhosa",
+            "country_english": "South Africa"
+        },
+        "quality": "medium",
+        "num_speakers": 7,
+        "speaker_id_map": {
+            "xho_5680": 0,
+            "xho_6975": 1,
+            "xho_5378": 2,
+            "xho_1547": 3,
+            "xho_0050": 4,
+            "xho_9446": 5,
+            "xho_4280": 6
+        },
+        "files": {
+            "xh/xh_ZA/google/medium/xh_ZA-google-medium.onnx": {
+                "size_bytes": 76764081,
+                "md5_digest": "cd12944301b3516079a189ec31b0579c"
+            },
+            "xh/xh_ZA/google/medium/xh_ZA-google-medium.onnx.json": {
+                "size_bytes": 6283,
+                "md5_digest": "96ca23b904de04e6ff096dee4e88f948"
+            },
+            "xh/xh_ZA/google/medium/MODEL_CARD": {
+                "size_bytes": 734,
+                "md5_digest": "449dd00b0c6e0a2e51f6af18c7c3cc2a"
+            }
+        },
+        "aliases": []
+    },
     "zh_CN-chaowen-medium": {
         "key": "zh_CN-chaowen-medium",
         "name": "chaowen",
@@ -8553,16 +8901,16 @@
         "speaker_id_map": {},
         "files": {
             "zh/zh_CN/huayan/medium/zh_CN-huayan-medium.onnx": {
-                "size_bytes": 63201294,
-                "md5_digest": "40cdb7930ff91b81574d5f0489e076ea"
+                "size_bytes": 63221984,
+                "md5_digest": "3a41d97928e636ce5b900b8aff3944d1"
             },
             "zh/zh_CN/huayan/medium/zh_CN-huayan-medium.onnx.json": {
-                "size_bytes": 4822,
-                "md5_digest": "1fda3ec1d0d3a5a74064397ea8fe0af0"
+                "size_bytes": 4433,
+                "md5_digest": "fe5977d8d6c226fd7160554c29c49a9f"
             },
             "zh/zh_CN/huayan/medium/MODEL_CARD": {
-                "size_bytes": 276,
-                "md5_digest": "b23255ace0cda4c2e02134d8a70c2e03"
+                "size_bytes": 549,
+                "md5_digest": "447eef999b8e568a167319a22d0504d9"
             }
         },
         "aliases": []
